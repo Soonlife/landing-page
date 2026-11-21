@@ -1,0 +1,96 @@
+/*
+    embed.css
+    앱 iframe용 약관·방침. 사이트 헤더·바닥글 없이 본문만 보여 준다.
+    색은 앱 시맨틱 토큰(라이트 #f1f3f5 / 다크 #0b0b0c)에 맞춘다.
+    기본은 prefers-color-scheme. ?theme=light|dark 가 있으면 html[data-theme]가 우선한다.
+*/
+
+@import url('./reset.css');
+@import url('./font.css');
+@import url('./terms.css');
+
+:root {
+    color-scheme: light;
+    --primaryBackground: #f1f3f5;
+    --secondaryBackground: #ffffff;
+    --primaryText: #212529;
+    --subText: #495057;
+    --faintText: #495057;
+    --hairline: #dee2e6;
+    --blue: #26539c;
+    --accentText: #26539c;
+    --yellow: #ffb300;
+    --pageGutter: 20px;
+    --sectionSpace: 48px;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --primaryBackground: #0b0b0c;
+    --secondaryBackground: #1a1a1d;
+    --primaryText: #f8f9fa;
+    --subText: #ced4da;
+    --faintText: #adb5bd;
+    --hairline: #495057;
+    --blue: #4c9fff;
+    --accentText: #4c9fff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --primaryBackground: #0b0b0c;
+        --secondaryBackground: #1a1a1d;
+        --primaryText: #f8f9fa;
+        --subText: #ced4da;
+        --faintText: #adb5bd;
+        --hairline: #495057;
+        --blue: #4c9fff;
+        --accentText: #4c9fff;
+    }
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--primaryBackground);
+    color: var(--primaryText);
+    font-family: "Pretendard GOV", sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    word-break: keep-all;
+}
+
+/* 고정 내비게이션이 없으므로 위 여백과 앵커 오프셋을 줄인다 */
+.Legal {
+    padding:
+        24px
+        max(20px, env(safe-area-inset-right, 0px))
+        calc(32px + env(safe-area-inset-bottom, 0px))
+        max(20px, env(safe-area-inset-left, 0px));
+}
+
+.LegalTitle {
+    font-size: 1.5rem;
+}
+
+.LegalChapter article {
+    scroll-margin-top: 16px;
+}
+
+.SectionEyebrow {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--accentText);
+}
