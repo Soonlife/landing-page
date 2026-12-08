@@ -8,6 +8,6 @@ const { chromium } = require(path.resolve(__dirname, '../../../app/node_modules/
     await page.goto('http://localhost:8765/tools/og/og.html');
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
-    await page.screenshot({ path: path.resolve(__dirname, '../../resources/images/og-image.png') });
+    await page.screenshot({ path: path.resolve(__dirname, '../../public/resources/images/og-image.png') });
     await browser.close();
 })();
