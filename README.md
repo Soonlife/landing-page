@@ -23,6 +23,10 @@ npm run build                 # 정적 배포 파일을 out/에 생성
 
 각 문서는 본문 원본 하나를 웹과 iframe에서 공유한다. iframe은 `?theme=light` 또는 `?theme=dark`를 받고, 생략하면 기기 테마를 따른다. `npm run build`는 기존 웹 링크와 배포된 앱이 사용하는 `.html` 주소에도 같은 페이지를 생성한다.
 
+## GitHub Pages 배포
+
+저장소 **Settings → Pages**에서 게시 소스를 **GitHub Actions**로 선택하고 커스텀 도메인에 `soonlife.net`을 설정한다. `main`에 반영되면 워크플로가 `out/`을 Pages에 게시한다. **Actions → GitHub Pages**에서 `main`을 지정해 수동 배포도 할 수 있다. 이 빌드의 자산 경로는 `soonlife.net`의 루트를 기준으로 한다.
+
 ## 구조
 
 ```
