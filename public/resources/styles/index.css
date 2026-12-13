@@ -307,6 +307,29 @@ body {
     white-space: nowrap;
 }
 
+/* 스크립트가 이름을 고르기 전에는 기준 이름(라이프)만 그린다.
+   나머지를 같은 칸에 그대로 두면 새로고침 첫 프레임에 순라이프·라이프 AI·맵이 겹친다.
+   대기 중인 이름은 칸 너비에 끼지 않게 빼 두되, 너비 측정은 되도록 max-content로 둔다. */
+#ServiceNameScrollView:not(:has(> .show)) > :not([data-centered]) {
+    position: absolute;
+    width: max-content;
+    visibility: hidden;
+}
+
+#ServiceNameScrollView:has(> .show) > :not(.show):not(.hide) {
+    position: absolute;
+    width: max-content;
+    visibility: hidden;
+}
+
+/* 글자로 나뉜 직후 .show가 붙기 전에도 기준 이름은 그대로 보인다 */
+#ServiceNameScrollView:not(:has(> .show)) > [data-centered] .character {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+}
+
 /* index.js가 글자마다 감싸고 --characterIndex를 매겨 조금씩 늦게 출발시킴 */
 #ServiceNameScrollView .character {
     display: inline-block;
@@ -408,6 +431,14 @@ body {
     background: var(--stageCard);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 40px rgb(0 0 0 / 0.5);
     text-align: left;
+    /* 터지기 전에는 안 그린다. 스크립트 전 첫 프레임에 바깥 자리에 보이지 않게 함 */
+    opacity: 0;
+}
+
+@media (scripting: none) {
+    .Float {
+        opacity: 1;
+    }
 }
 
 .Float > i {
@@ -2219,6 +2250,10 @@ img.IndoorShot.isLarge {
     .HeroIcon,
     .Caret {
         animation: none;
+    }
+
+    .Float {
+        opacity: 1;
     }
 
     .hasReveal .Reveal.isRevealed,
