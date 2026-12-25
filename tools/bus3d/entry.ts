@@ -2,7 +2,7 @@
     bus3d — 순버스 카드의 3D 셔틀버스.
     앱(app/src/map/shuttle-model-layer.ts)과 같은 모델(shuttle-bus.glb)·차체 칠하기 규칙·재질을 쓴다.
     앱 파일은 지도(maplibre)까지 끌어오므로 버스에 필요한 부분만 같은 값으로 옮겼다.
-    빌드: node tools/bus3d/build.mjs  →  resources/build/bus3d.js
+    빌드: node tools/bus3d/build.mjs  →  public/resources/build/bus3d.js
 */
 import {
     ACESFilmicToneMapping,
